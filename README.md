@@ -8,6 +8,15 @@ You can define different output formats like plain textfile or JSON format like 
 
 Logrotation with/without compression can be enabled.
 
+**Log Dir with environment variables**
+
+The Log Dir field supports environment variables. You can either:
+
+- Use a string with ${MYVAR} placeholders, for example `${LOG_DIR}/app-logs`
+- Or set the Log Dir input type to `env` and enter a single variable name like `LOG_DIR`
+
+Environment variables are resolved when the config node is loaded.
+
 **Here is an example of how to use the logger:**
 
 ![Example Flow](https://github.com/x821938/node-red-contrib-flogger/raw/master/misc/flow-example.jpg)

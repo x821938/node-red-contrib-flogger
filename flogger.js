@@ -5,6 +5,26 @@ const validLoglevels = ["ERROR", "WARN", "INFO", "DEBUG", "TRACE"]
 const rotate = require('log-rotate');
 
 module.exports = function(RED) {
+	function substituteEnvVars(value) {
+		if (typeof value !== 'string') {
+			return value
+		}
+		return value.replace(/\$\{([^}]+)\}/g, function(match, name) {
+			var envValue = process.env[name]
+			return envValue !== undefined ? envValue : match
+		})
+	}
+
+	function resolveLogDir(value, type) {
+		if (!value) {
+			return value
+		}
+		if (type === 'env' && typeof value === 'string' && value.indexOf('${') === -1) {
+			return process.env[value] || ""
+		}
+		return substituteEnvVars(value)
+	}
+
 	function FloggerNode(n) {
 		RED.nodes.createNode(this,n)
 
@@ -54,7 +74,8 @@ module.exports = function(RED) {
 	
 	function FloggerConfigNode(n) {
 		RED.nodes.createNode(this,n)
-		this.logdir = n.logdir
+		this.logdirType = n.logdirType || "str"
+		this.logdir = resolveLogDir(n.logdir, this.logdirType)
 		this.logname = n.logname
 		this.stamp = n.stamp
 		this.logstyle = n.logstyle

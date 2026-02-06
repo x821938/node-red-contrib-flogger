@@ -5,6 +5,7 @@
 		defaults: {
 			logname: {value:"",required:true},
 			logdir: {value:"",required:true},
+			logdirType: {value: "str"},
 			stamp: {value:"utc"},
 			logstyle: {value:"plain"},
 			logrotate: {value:""},
@@ -16,6 +17,12 @@
 			return this.logname
 		},
 		oneditprepare: function() {
+			$('#node-config-input-logdir').typedInput({
+				default: 'str',
+				typeField: $("#node-config-input-logdirType"),
+				types: ['str','env']
+			})
+
 			$("#node-config-input-logrotate").change(function() {
       			if ($(this).is(':checked')) {
       				$("#node-config-rotate-row").show()
@@ -41,6 +48,7 @@
 	<div class="form-row">
 		<label for="node-config-input-logdir"><i class="fa fa-sitemap"></i> Log Dir</label>
 		<input type="text" id="node-config-input-logdir">
+		<input type="hidden" id="node-config-input-logdirType">
 	</div>
 	<div class="form-row">
 		<label for="node-config-input-stamp"><i class="fa fa-clock-o"></i> Timestamp</label>
@@ -216,7 +224,8 @@
 	you first have to create a config. Most users will only have 1 config entry.</p>
 	<p>In the config you define <code>Log Dir</code> which describes the log directory relative to ~.
 	Eg. writing "logs" in this field will place logfiles under /home/username/logs on linux. Remember
-	that you have to create the directory yourself</p>
+	that you have to create the directory yourself. You can include environment variables like
+	<code>${MYVAR}</code> in the path.</p>
 	<p>In the <code>Timestamp</code> dropdown you can choose if you want to stamp each log line with
 	either UTC time, local time or no time at all</p>
 	<p>In the <code>Log Style</code> dropdown you can choose if you want a normal plain logfile similar
